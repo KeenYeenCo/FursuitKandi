@@ -39,27 +39,30 @@
     color: var(--muted); align-self: center;
   }
   .cell {
-    width: calc(var(--bead) + 10px); height: var(--bead);
+    padding: 0 5px; min-height: var(--bead);
     display: grid; place-items: center; cursor: grab;
-    background: linear-gradient(transparent 40%, var(--cord) 40%, var(--cord) 60%, transparent 60%);
+    background: linear-gradient(transparent calc(50% - var(--bead) * .1), var(--cord) calc(50% - var(--bead) * .1), var(--cord) calc(50% + var(--bead) * .1), transparent calc(50% + var(--bead) * .1));
   }
   .bead {
-  width: var(--bead); height: var(--bead);
-  background: center / contain no-repeat var(--img);
+  height: calc(var(--bead) * var(--h, 1));
+  display: flex;
   filter: drop-shadow(0 3px 3px rgba(0,0,0,.35));
 }
 
-  #palette { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; }
+  #palette { display: flex; flex-wrap: wrap; gap: 35px; justify-content: center; }
   .item {
     width: calc(var(--bead) + 16px);
     display: flex; flex-direction: column; align-items: center; gap: 6px;
     cursor: pointer;
   }
   .caption {
-    font-size: .9rem; line-height: 1.15; text-align: center;
-    color: #d8d8d8;
+    font-size: .8rem; line-height: 1.15; text-align: center;
+    color: #fff;
   }
   #palette .bead { cursor: pointer; transition: transform .1s; transform-origin: bottom; }
+  #palette .bead { width: var(--bead); height: var(--bead); }
+  .bead img { height: 100%; width: auto; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+  #palette .bead img { width: 100%; object-fit: contain; }
   @media (hover: hover) {
     #palette .bead:hover { transform: scale(1.45); }
   }
@@ -85,6 +88,14 @@
     #palette { gap: 22px; }
     .caption { font-size: .7rem; }          
     #cord { padding: 10px; }
+    .preview {
+      position: sticky; top: 0; z-index: 10;
+      width: calc(100% + 20px);
+      padding: 8px 10px;
+      background: var(--bg);
+      box-shadow: 0 6px 8px -6px rgba(0,0,0,.5);
+    }
+    .preview h1 { font-size: 1rem; }
   }
 </style>
 </head>
@@ -95,12 +106,12 @@
   <h1 class="count"> This website functions best on desktop, but works on mobile!</h1>
  
 
-  <section>
+  <section class="preview">
     <div id="cord"></div>
     <h1> <p class="count" id="count"></p>
     <p class="count" id="length"></p> </h1>
-    <h2 class="count"> Tip: You can tap/click & drag beads above to rearrange them!</h2>
   </section>
+  <h2 class="count"> Tip: You can tap/click & drag beads above to rearrange them!</h2>
 
   <section>
     <div id="palette"></div>
@@ -130,50 +141,47 @@
 
   <script>
     const BEAD_TYPES = {
-A:  { name: "A",  img: "beads/BlockA.png" },
-B:  { name: "B",  img: "beads/BlockB.png" },
-C:  { name: "C",  img: "beads/BlockC.png" },
-D:  { name: "D",  img: "beads/BlockD.png" },
-E:  { name: "E",  img: "beads/BlockE.png" },
-F:  { name: "F",  img: "beads/BlockF.png" },
-G:  { name: "G",  img: "beads/BlockG.png" },
-H:  { name: "H",  img: "beads/BlockH.png" },
-I:  { name: "I",  img: "beads/BlockI.png" },
-J:  { name: "J",  img: "beads/BlockJ.png" },
-K:  { name: "K",  img: "beads/BlockK.png" },
-L:  { name: "L",  img: "beads/BlockL.png" },
-M:  { name: "M",  img: "beads/BlockM.png" },
-N:  { name: "N",  img: "beads/BlockN.png" },
-O:  { name: "O",  img: "beads/BlockO.png" },
-P:  { name: "P",  img: "beads/BlockP.png" },
-Q:  { name: "Q",  img: "beads/BlockQ.png" },
-R:  { name: "R",  img: "beads/BlockR.png" },
-S:  { name: "S",  img: "beads/BlockS.png" },
-T:  { name: "T",  img: "beads/BlockT.png" },
-U:  { name: "U",  img: "beads/BlockU.png" },
-V:  { name: "V",  img: "beads/BlockV.png" },
-W:  { name: "W",  img: "beads/BlockW.png" },
-X:  { name: "X",  img: "beads/BlockX.png" },
-Y:  { name: "Y",  img: "beads/BlockY.png" },
-Z:  { name: "Z",  img: "beads/BlockZ.png" },
-BATREV:  { name: "BatL",  img: "beads/BatBeadRev.png", width: .80 },
-BAT:  { name: "BatR",  img: "beads/BatBead.png", width: .80 },
-PNKGR:  { name: "Pink Glitter",  img: "beads/PinkGlitterRound.png", width: .80 },
-BLKGR:  { name: "Black Glitter",  img: "beads/BlackGlitterRound.png", width: .80 },
-GRNGR:  { name: "GreenGlow",  img: "beads/GreenGlowRound.png", width: .80 },
-CLRR:  { name: "Clear",  img: "beads/ClearRound.png", width: .80 },
-UVOR:  { name: "UV Orange",  img: "beads/UVOrangeRound.png", width: .80 },
+A:  { name: "Block_A",  img: "beads/BlockA.png" },
+B:  { name: "Block_B",  img: "beads/BlockB.png" },
+C:  { name: "Block_C",  img: "beads/BlockC.png" },
+D:  { name: "Block_D",  img: "beads/BlockD.png" },
+E:  { name: "Block_E",  img: "beads/BlockE.png" },
+F:  { name: "Block_F",  img: "beads/BlockF.png" },
+G:  { name: "Block_G",  img: "beads/BlockG.png" },
+H:  { name: "Block_H",  img: "beads/BlockH.png" },
+I:  { name: "Block_I",  img: "beads/BlockI.png" },
+J:  { name: "Block_J",  img: "beads/BlockJ.png" },
+K:  { name: "Block_K",  img: "beads/BlockK.png" },
+L:  { name: "Block_L",  img: "beads/BlockL.png" },
+M:  { name: "Block_M",  img: "beads/BlockM.png" },
+N:  { name: "Block_N",  img: "beads/BlockN.png" },
+O:  { name: "Block_O",  img: "beads/BlockO.png" },
+P:  { name: "Block_P",  img: "beads/BlockP.png" },
+Q:  { name: "Block_Q",  img: "beads/BlockQ.png" },
+R:  { name: "Block_R",  img: "beads/BlockR.png" },
+S:  { name: "Block_S",  img: "beads/BlockS.png" },
+T:  { name: "Block_T",  img: "beads/BlockT.png" },
+U:  { name: "Block_U",  img: "beads/BlockU.png" },
+V:  { name: "Block_V",  img: "beads/BlockV.png" },
+W:  { name: "Block_W",  img: "beads/BlockW.png" },
+X:  { name: "Block_X",  img: "beads/BlockX.png" },
+Y:  { name: "Block_Y",  img: "beads/BlockY.png" },
+Z:  { name: "Block_Z",  img: "beads/BlockZ.png" },
+BAT:  { name: "Bat",  img: "beads/BatBead.png", width: .80, height: 2 },
+BATREV:  { name: "BatReverse",  img: "beads/BatBeadRev.png", width: .80, height: 2 },
+PGR:  { name: "PinkGlitter",  img: "beads/PinkGlitterRound.png", width: .80 },
+GGR:  { name: "GreenGlow",  img: "beads/GreenGlowRound.png", width: .80 },
+UVOR:  { name: "Orange UV Reactive",  img: "beads/UVOrangeRound.png", width: .80 },
 SILR:  { name: "Silver",  img: "beads/SilverRound.png", width: .80 },
 GLDR:  { name: "Gold",  img: "beads/GoldRound.png", width: .80 },
 BLKR:  { name: "Black",  img: "beads/BlackRound.png", width: .80 },
 WHTR:  { name: "White",  img: "beads/WhiteRound.png", width: .80 },
 PNKR:  { name: "Pink",  img: "beads/PinkRound.png", width: .80 },
 REDR:  { name: "Red",  img: "beads/RedRound.png", width: .80 },
-ORGR:  { name: "Orange",  img: "beads/OrangeRound.png", width: .80 },
+ORGR:  { name: "Orange NOT UV",  img: "beads/OrangeRound.png", width: .80 },
 BLUR:  { name: "Blue",  img: "beads/BlueRound.png", width: .80 },
 GRNR:  { name: "Green",  img: "beads/GreenRound.png", width: .80 },
-YLWR:  { name: "Yellow",  img: "beads/YellowRound.png", width: .80 },
-PURR:  { name: "Purple",  img: "beads/PurpleRound.png", width: .80 }
+YLWR:  { name: "Yellow",  img: "beads/YellowRound.png", width: .80 }
     };
     const MAX_BEADS = 14;
 
@@ -193,7 +201,12 @@ PURR:  { name: "Purple",  img: "beads/PurpleRound.png", width: .80 }
     function makeBead(id) {
       const el = document.createElement("div");
       el.className = "bead";
-      el.style.setProperty("--img", `url(${BEAD_TYPES[id].img})`);
+      const img = document.createElement("img");
+      img.src = BEAD_TYPES[id].img;
+      img.alt = "";
+      img.draggable = false;
+      el.appendChild(img);
+      if (BEAD_TYPES[id].height) el.style.setProperty("--h", BEAD_TYPES[id].height);
       el.title = BEAD_TYPES[id].name;
       return el;
     }
@@ -295,26 +308,12 @@ PURR:  { name: "Purple",  img: "beads/PurpleRound.png", width: .80 }
 
     render();
   </script>
+
   <p class="count"> Questions, or love the work? Follow me on socials! </p>
   <a href="https://www.instagram.com/KeenYeenCo">
-  <img src="beads/instagram.png" alt="Instagram" style="width:64px;height:64px;">
+  <img src="beads/instagram.png" alt="Instagram" style="width:24px;height:24px;">
   </a>
  <div class="count"><h1> Patch Notes </h1></div>
  <div class="count"> I will be posting information about updates, changes, new beads, and so on down this way. Soon to be organized.</div>
- <div class="count"> Update 12.18.26 @ 4PM EST: <p>Added Beads:</p>
-<p>Bat Reverse (Left and Right)</p>
-<p>Black Glittery </p>
-<p>Clear</p>
-<p>Blue</p>
-<p>Green</p>
-<p>Orange</p>
-<p>Pink</p>
-<p>Purple</p>
-<p>Red</p>
-<p>Yellow</p>
-
-More beads to come as I create them in blender, and explore more filament options.
-
-Updated responsiveness on mobile.</p></div>
 </body>
 </html>
