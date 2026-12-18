@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keen Yeen Co's Fursuit Kandi Builder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #284132;
+    --panel: #4b5f50;
+    --text: #000;
+    --muted: #000;
+    --cord: #000;
+    --bead: 72px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 48px;
+    background: var(--bg); color: var(--text);
+    font-family: "Fredoka", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; gap: 22px;
+  }
+  h1 { margin: 0; font-size: 1.9rem; font-weight: 600; }
+  p  { margin: 0; color: var(--muted); }
+  section { width: 100%; max-width: 1200px; }
+
+  #cord {
+    min-height: calc(var(--bead) + 28px);
+    padding: 14px; border-radius: 16px; background: var(--panel);
+    display: flex; flex-wrap: wrap; justify-content: center;
+  }
+  #cord:empty::before {
+    content: "Tap/Drag a bead below to start";
+    color: var(--muted); align-self: center;
+  }
+  .cell {
+    width: calc(var(--bead) + 10px); height: var(--bead);
+    display: grid; place-items: center; cursor: grab;
+    background: linear-gradient(transparent 40%, var(--cord) 40%, var(--cord) 60%, transparent 60%);
+  }
+  .bead {
+  width: var(--bead); height: var(--bead);
+  background: center / contain no-repeat var(--img);
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,.35));
+}
+
+  #palette { display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; }
+  #palette .bead { cursor: pointer; transition: transform .1s; }
+  #palette .bead:hover { transform: scale(1.45); }
+
+  .count { text-align: center; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  button, input {
+    font: inherit; border-radius: 10px; border: 0; padding: 10px 16px;
+  }
+  button { background: #4b5f50; color: #000; font-weight: 600; cursor: pointer; }
+  button.quiet { background: var(--panel); color: var(--text); }
+  input { background: var(--panel); color: var(--text); min-width: 0; flex: 1; }
+  #code { font-size: 1.1rem; letter-spacing: .05em; text-align: center;
+          word-break: break-all; color: var(--text); }
+  .full { display: flex; gap: 8px; }
+  .sortable-ghost { opacity: .35; } 
+</style>
+</head>
+
+<body>
+  <img src="beads/KYCLOGO.png" alt="Keen Yeen Co. Fursuit Kandi Builder" style="max-width: 350px; height: auto; display: block;"></img>
+
+  <section>
+    <div id="cord"></div>
+    <h1> <p class="count" id="count"></p>
+    <p class="count" id="length"></p> </h1>
+  </section>
+
+  <section>
+    <div id="palette"></div>
+  </section>
+
+  <section class="row">
+    <button class="quiet" id="undo">Remove last</button>
+    <button class="quiet" id="clear">Clear</button>
+  </section>
+
+  <section>
+    <center><H1>Your bracelet code</h1></center>
+    <h1 id="code"></h1>
+    <div class="row" style="margin-top:10px">
+      <button id="copy">Copy code</button>
+    </div>
+  </section>
+
+  <section>
+    <p>Have a code? Paste it to see the bracelet.</p>
+    <div class="full" style="margin-top:8px">
+      <input id="loadInput" placeholder="R-G-B-E-T-C">
+      <button class="quiet" id="load">Load</button>
+    </div>
+  </section>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+
+  <script>
+    const BEAD_TYPES = {
+A:  { name: "Block_A",  img: "beads/BlockA.png" },
+B:  { name: "Block_B",  img: "beads/BlockB.png" },
+C:  { name: "Block_C",  img: "beads/BlockC.png" },
+D:  { name: "Block_D",  img: "beads/BlockD.png" },
+E:  { name: "Block_E",  img: "beads/BlockE.png" },
+F:  { name: "Block_F",  img: "beads/BlockF.png" },
+G:  { name: "Block_G",  img: "beads/BlockG.png" },
+H:  { name: "Block_H",  img: "beads/BlockH.png" },
+I:  { name: "Block_I",  img: "beads/BlockI.png" },
+J:  { name: "Block_J",  img: "beads/BlockJ.png" },
+K:  { name: "Block_K",  img: "beads/BlockK.png" },
+L:  { name: "Block_L",  img: "beads/BlockL.png" },
+M:  { name: "Block_M",  img: "beads/BlockM.png" },
+N:  { name: "Block_N",  img: "beads/BlockN.png" },
+O:  { name: "Block_O",  img: "beads/BlockO.png" },
+P:  { name: "Block_P",  img: "beads/BlockP.png" },
+Q:  { name: "Block_Q",  img: "beads/BlockQ.png" },
+R:  { name: "Block_R",  img: "beads/BlockR.png" },
+S:  { name: "Block_S",  img: "beads/BlockS.png" },
+T:  { name: "Block_T",  img: "beads/BlockT.png" },
+U:  { name: "Block_U",  img: "beads/BlockU.png" },
+V:  { name: "Block_V",  img: "beads/BlockV.png" },
+W:  { name: "Block_W",  img: "beads/BlockW.png" },
+X:  { name: "Block_X",  img: "beads/BlockX.png" },
+Y:  { name: "Block_Y",  img: "beads/BlockY.png" },
+Z:  { name: "Block_Z",  img: "beads/BlockZ.png" },
+BAT:  { name: "Bat",  img: "beads/BatBead.png", width: .80 }
+    };
+    const MAX_BEADS = 14;
+
+    const BEAD_WIDTH_IN = 1;
+
+
+    let beads = [];
+
+
+    const cordEl    = document.getElementById("cord");
+    const paletteEl = document.getElementById("palette");
+    const countEl   = document.getElementById("count");
+    const codeEl    = document.getElementById("code");
+    const lengthEl  = document.getElementById("length");
+
+
+    function makeBead(id) {
+      const el = document.createElement("div");
+      el.className = "bead";
+      el.style.setProperty("--img", `url(${BEAD_TYPES[id].img})`);
+      el.title = BEAD_TYPES[id].name;
+      return el;
+    }
+
+
+    function render() {
+      cordEl.innerHTML = "";
+      beads.forEach((id, index) => {
+        const cell = document.createElement("div");
+        cell.className = "cell";
+        cell.appendChild(makeBead(id));
+
+        cell.addEventListener("click", () => {
+          beads.splice(index, 1);
+          render();
+        });
+        cordEl.appendChild(cell);
+      });
+      countEl.textContent = beads.length + " / " + MAX_BEADS + " beads";
+
+      
+      const inches = beads.reduce((sum, id) => {
+            return sum + (BEAD_TYPES[id].width ?? BEAD_WIDTH_IN);
+            }, 0);
+      const cm = inches * 2.54;
+      lengthEl.textContent = `Approximate length: ${inches.toFixed(2).replace(/\.?0+$/, "")}" (${cm.toFixed(1)} cm)`;
+
+      codeEl.textContent = beads.length ? beads.join("-") : "(empty)";
+    }
+
+
+    function addBead(id, position = beads.length) {
+      if (beads.length >= MAX_BEADS) {
+        countEl.textContent = "That's the max of " + MAX_BEADS + " beads.";
+        return;
+      }
+      beads.splice(position, 0, id);
+      render();
+    }
+
+
+    Object.keys(BEAD_TYPES).forEach(id => {
+      const el = makeBead(id);
+      el.dataset.id = id;
+      el.addEventListener("click", () => addBead(id));
+      paletteEl.appendChild(el);
+    });
+
+
+    new Sortable(paletteEl, {
+      group: { name: "beads", pull: "clone", put: false },
+      sort: false,
+      animation: 150
+    });
+
+
+    new Sortable(cordEl, {
+      group: "beads",
+      animation: 150,
+      ghostClass: "sortable-ghost",
+
+      onAdd(evt) {
+        const id = evt.item.dataset.id;
+        evt.item.remove();
+        addBead(id, evt.newIndex);
+      },
+      onUpdate(evt) {
+        const [moved] = beads.splice(evt.oldIndex, 1);
+        beads.splice(evt.newIndex, 0, moved);
+        render();
+      }
+    });
+    document.getElementById("undo").onclick  = () => { beads.pop(); render(); };
+    document.getElementById("clear").onclick = () => { beads = []; render(); };
+
+    document.getElementById("copy").onclick = () => {
+      if (!beads.length) return;
+      navigator.clipboard.writeText(beads.join("-"));
+      document.getElementById("copy").textContent = "Copied!";
+      setTimeout(() => document.getElementById("copy").textContent = "Copy code", 1500);
+    };
+    document.getElementById("load").onclick = () => {
+      const text = document.getElementById("loadInput").value.trim().toUpperCase();
+      const ids = text.split("-").filter(id => BEAD_TYPES[id]);
+      beads = ids.slice(0, MAX_BEADS);
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
+
