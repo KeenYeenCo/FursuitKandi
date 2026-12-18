@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
 <style>
   :root {
@@ -21,10 +21,11 @@
   body {
     margin: 0; padding: 24px 16px 48px;
     background: var(--bg); color: var(--text);
-    font-family: "Lato", system-ui, sans-serif;
+    font-family: "Noto Sans", system-ui, sans-serif;
     display: flex; flex-direction: column; align-items: center; gap: 22px;
   }
   h1 { margin: 0; font-size: 1.9rem; font-weight: 600; }
+  h2 { margin: 0; font-size: 1.4rem; font-weight: 400; }
   p  { margin: 0; color: var(--muted); }
   section { width: 100%; max-width: 1200px; }
 
@@ -81,10 +82,14 @@
 <body>
   <img src="beads/KYCLOGO.png" alt="Keen Yeen Co. Fursuit Kandi Builder" style="max-width: 200px; height: auto; display: block;"></img>
 
+  <h1> This website functions best on desktop, but works on mobile!</h1>
+ 
+
   <section>
     <div id="cord"></div>
     <h1> <p class="count" id="count"></p>
     <p class="count" id="length"></p> </h1>
+    <h2 class="count"> Tip: You can tap/click & drag beads above to rearrange them!</h2>
   </section>
 
   <section>
@@ -262,5 +267,10 @@ WR:  { name: "White",  img: "beads/WhiteRound.png", width: .80 }
 
     render();
   </script>
+
+  <p class="count"> Questions, or love the work? Follow me on socials! </p>
+  <a href="https://www.instagram.com/KeenYeenCo">
+  <img src="beads/instagram.png" alt="Instagram" style="width:42px;height:42px;">
+</a>
 </body>
 </html>
