@@ -21,7 +21,7 @@
   body {
     margin: 0; padding: 24px 16px 48px;
     background: var(--bg); color: var(--text);
-    font-family: "Fredoka", system-ui, sans-serif;
+    font-family: "Lato", system-ui, sans-serif;
     display: flex; flex-direction: column; align-items: center; gap: 22px;
   }
   h1 { margin: 0; font-size: 1.9rem; font-weight: 600; }
@@ -50,7 +50,9 @@
 
   #palette { display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; }
   #palette .bead { cursor: pointer; transition: transform .1s; }
-  #palette .bead:hover { transform: scale(1.45); }
+  @media (hover: hover) {
+    #palette .bead:hover { transform: scale(1.45); }
+  }
 
   .count { text-align: center; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
@@ -64,6 +66,15 @@
           word-break: break-all; color: var(--text); }
   .full { display: flex; gap: 8px; }
   .sortable-ghost { opacity: .35; } 
+
+
+  @media (max-width: 600px) {
+    :root { --bead: 46px; }          
+    body { padding: 16px 10px 40px; gap: 16px; }
+    h1 { font-size: 1.4rem; }       
+    #palette { gap: 12px; }          
+    #cord { padding: 10px; }
+  }
 </style>
 </head>
 
@@ -207,9 +218,12 @@ WR:  { name: "White",  img: "beads/WhiteRound.png", width: .80 }
     });
 
 
+    const isTouch = window.matchMedia("(pointer: coarse)").matches;
+
     new Sortable(paletteEl, {
       group: { name: "beads", pull: "clone", put: false },
       sort: false,
+      disabled: isTouch,
       animation: 150
     });
 
