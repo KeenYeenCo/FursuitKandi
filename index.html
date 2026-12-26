@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -26,6 +26,8 @@
   }
   h1 { margin: 0; font-size: 1.9rem; font-weight: 600; }
   h2 { margin: 0; font-size: 1.4rem; font-weight: 400; }
+  h3 { margin: 0; font-size: 1.4rem; font-weight: 500; }
+  h4 { margin-bottom: 10px; margin-top: 10px; font-size: 1rem; font-weight: 400; }
   p  { margin: 0; color: var(--muted); }
   section { width: 100%; max-width: 1200px; }
 
@@ -66,8 +68,8 @@
   @media (hover: hover) {
     #palette .bead:hover { transform: scale(1.45); }
   }
-
   .count { text-align: center; }
+  .count2 { text-align: center; margin-bottom: 15px; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
   button, input {
     font: inherit; border-radius: 10px; border: 0; padding: 10px 16px;
@@ -79,8 +81,37 @@
           word-break: break-all; color: var(--text); }
   .full { display: flex; gap: 8px; }
   .sortable-ghost { opacity: .35; } 
-
-
+ .card {
+  width: min(900px, 90vw);
+  margin: 0 auto;
+  margin-bottom: 20px;
+  padding: 24px 28px;
+  border: 2px solid #000;
+  border-radius: 18px;
+  background: #666666;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+}
+.card h2 {
+  margin: 0 0 12px;
+}
+.card p {
+  margin: 0 0 16px;
+  line-height: 1.6;
+}
+ .card-header {
+  display: flex;
+  justify-content: space-between; 
+  align-items: flex-start;
+  flex-wrap: wrap;                
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.ig {
+  margin-top: 20px;
+  margin-right: 20px;
+  margin-bottom: 20px;
+  margin-left: 20px;
+}
   @media (max-width: 600px) {
     :root { --bead: 46px; }          
     body { padding: 16px 10px 40px; gap: 16px; }
@@ -111,9 +142,10 @@
     <h1> <p class="count" id="count"></p>
     <p class="count" id="length"></p> </h1>
   </section>
-  <h2 class="count"> Tip: You can tap/click & drag beads above to rearrange them!</h2>
-
   <section>
+  <h2 class="count"> Tip: You can tap/click & drag beads above to rearrange them!</h2>
+  <h2 class="count">👉 Any suggestions? Want custom color combinations for beads? <a href="https://www.etsy.com/shop/KeenYeenCo/" target="_blank" style="color: #FF7F00">Please message me on Etsy!</a> 👈</h2>
+  <h4 class="count">Some beads may be subject to a longer wait time.</h4>
     <div id="palette"></div>
   </section>
 
@@ -167,9 +199,17 @@ W:  { name: "Block_W",  img: "beads/BlockW.png" },
 X:  { name: "Block_X",  img: "beads/BlockX.png" },
 Y:  { name: "Block_Y",  img: "beads/BlockY.png" },
 Z:  { name: "Block_Z",  img: "beads/BlockZ.png" },
-BAT:  { name: "Bat",  img: "beads/BatBead.png", width: .80, height: 2 },
-BATREV:  { name: "BatReverse",  img: "beads/BatBeadRev.png", width: .80, height: 2 },
+BATR:  { name: "BatR",  img: "beads/BatBead.png", width: .80, height: 2 },
+BATL:  { name: "BatL",  img: "beads/BatBeadRev.png", width: .80, height: 2 },
+FGTRS:  { name: "FlagTrans",  img: "beads/FlagTrans.png", width: 1.2, height: 1.6 },
+FGNB:  { name: "FlagNonBinary",  img: "beads/FlagNB.png", width: 1.2, height: 1.6 },
+PCKL:  { name: "Pickle",  img: "beads/PickleBead.png", width: 1.5, height: 1 },
+PAWWB:  { name: "Paw White/Blue",  img: "beads/PawWhiteBlue.png" },
+PAWWP:  { name: "Paw White/Pink",  img: "beads/PawWhitePink.png" },
+PAWBP:  { name: "Paw Black/Pink",  img: "beads/PawBlackPink.png" },
+PAWLBP:  { name: "Paw LT Blue/Pink",  img: "beads/PawLightBluePink.png" },
 PGR:  { name: "PinkGlitter",  img: "beads/PinkGlitterRound.png", width: .80 },
+BGR:  { name: "BlackGlitter",  img: "beads/BlackGlitterRound.png", width: .80 },
 CLRR:  { name: "Clear",  img: "beads/ClearRound.png", width: .80 },
 GGR:  { name: "GreenGlow",  img: "beads/GreenGlowRound.png", width: .80 },
 UVOR:  { name: "Orange UV Reactive",  img: "beads/UVOrangeRound.png", width: .80 },
@@ -181,6 +221,7 @@ PNKR:  { name: "Pink",  img: "beads/PinkRound.png", width: .80 },
 REDR:  { name: "Red",  img: "beads/RedRound.png", width: .80 },
 ORGR:  { name: "Orange NOT UV",  img: "beads/OrangeRound.png", width: .80 },
 BLUR:  { name: "Blue",  img: "beads/BlueRound.png", width: .80 },
+LBLUR:  { name: "LTBlue",  img: "beads/LTBlueRound.png", width: .80 },
 GRNR:  { name: "Green",  img: "beads/GreenRound.png", width: .80 },
 YLWR:  { name: "Yellow",  img: "beads/YellowRound.png", width: .80 }
     };
@@ -310,11 +351,33 @@ YLWR:  { name: "Yellow",  img: "beads/YellowRound.png", width: .80 }
     render();
   </script>
 
+  <section class="count">
   <p class="count"> Questions, or love the work? Follow me on socials! </p>
-  <a href="https://www.instagram.com/KeenYeenCo">
-  <img src="beads/instagram.png" alt="Instagram" style="width:24px;height:24px;">
-  </a>
- <div class="count"><h1> Patch Notes </h1></div>
- <div class="count"> I will be posting information about updates, changes, new beads, and so on down this way. Soon to be organized.</div>
+  <a href="https://www.instagram.com/KeenYeenCo/"> <img src="beads/instagram.png" alt="Instagram" class="ig" style="width:48px;height:48px;"> </a>
+
+
+ <article class="card">
+  <header class="card-header">
+                <h2>Update V1.1a</h2> 
+  <h2><time datetime="2026-12-21T14:30">Dec 21, 2026, 2:30 PM EST</time></h2>
+
+</header>
+
+   <p> I will be posting information about updates, changes, new beads, and so on down this way. Soon to be organized. </p>
+  </article>
+
+
+  <article class="card">
+  <header class="card-header"> 
+                <h2>Update V1</h2> 
+  <h2><time datetime="2026-12-21T14:30">Dec 15, 2026, 8:20 AM EST</time></h2>
+</header>
+
+   <p> Earlier updated notes. </p>
+  </article>
+
+
+ </section>
+
 </body>
 </html>
