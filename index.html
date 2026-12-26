@@ -62,6 +62,7 @@
     color: #fff;
   }
   #palette .bead { cursor: pointer; transition: transform .1s; transform-origin: bottom; }
+  .item.maxed { opacity: .15; filter: grayscale(1); cursor: not-allowed; }
   #palette .bead { width: var(--bead); height: var(--bead); }
   .bead img { height: 100%; width: auto; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
   #palette .bead img { width: 100%; object-fit: contain; }
@@ -132,7 +133,7 @@
 </head>
 
 <body>
-  <img src="beads/KYCLOGO.png" alt="Keen Yeen Co. Fursuit Kandi Builder" style="max-width: 200px; height: auto; display: block;"></img>
+  <img src="beads/KYCLOGO.png" alt="Keen Yeen Co. Fursuit Kandi Builder" style="max-width: 180px; height: auto; display: block;"></img>
 
   <h1 class="count"> This website functions best on desktop, but works on mobile!</h1>
  
@@ -144,7 +145,7 @@
   </section>
   <section>
   <h2 class="count"> Tip: You can tap/click & drag beads above to rearrange them!</h2>
-  <h2 class="count">👉 Any suggestions? Want custom color combinations for beads? <a href="https://www.etsy.com/shop/KeenYeenCo/" target="_blank" style="color: #FF7F00">Please message me on Etsy!</a> 👈</h2>
+  <h2 class="count">👉 Any suggestions? Want custom color combinations for beads? <a href="https://www.etsy.com/shop/KeenYeenCo/" target="_blank" style="color: #151515">Please message me on Etsy!</a> 👈</h2>
   <h4 class="count">Some beads may be subject to a longer wait time.</h4>
     <div id="palette"></div>
   </section>
@@ -199,18 +200,18 @@ W:  { name: "Block_W",  img: "beads/BlockW.png" },
 X:  { name: "Block_X",  img: "beads/BlockX.png" },
 Y:  { name: "Block_Y",  img: "beads/BlockY.png" },
 Z:  { name: "Block_Z",  img: "beads/BlockZ.png" },
-BATR:  { name: "BatR",  img: "beads/BatBead.png", width: .80, height: 2 },
-BATL:  { name: "BatL",  img: "beads/BatBeadRev.png", width: .80, height: 2 },
-FGTRS:  { name: "FlagTrans",  img: "beads/FlagTrans.png", width: 1.2, height: 1.6 },
-FGNB:  { name: "FlagNonBinary",  img: "beads/FlagNB.png", width: 1.2, height: 1.6 },
-PCKL:  { name: "Pickle",  img: "beads/PickleBead.png", width: 1.5, height: 1 },
+NFC:  { name: "NFC Block",  img: "beads/BlockNFC.png", max: 1 },
+FGTRS:  { name: "Flag Trans",  img: "beads/FlagTrans.png", width: 1.2, height: 1.6 },
+FGNB:  { name: "Flag Non-Binary",  img: "beads/FlagNB.png", width: 1.2, height: 1.6 },
+FGPRD:  { name: "Flag Pride",  img: "beads/FlagPride.png", width: 1.2, height: 1.6 },
+PCKL:  { name: "Pickle",  img: "beads/PickleBead.png", width: 1.35 },
 PAWWB:  { name: "Paw White/Blue",  img: "beads/PawWhiteBlue.png" },
 PAWWP:  { name: "Paw White/Pink",  img: "beads/PawWhitePink.png" },
 PAWBP:  { name: "Paw Black/Pink",  img: "beads/PawBlackPink.png" },
 PAWLBP:  { name: "Paw LT Blue/Pink",  img: "beads/PawLightBluePink.png" },
 PGR:  { name: "PinkGlitter",  img: "beads/PinkGlitterRound.png", width: .80 },
 BGR:  { name: "BlackGlitter",  img: "beads/BlackGlitterRound.png", width: .80 },
-CLRR:  { name: "Clear",  img: "beads/ClearRound.png", width: .80 },
+CLRR:  { name: "Translucent",  img: "beads/ClearRound.png", width: .80 },
 GGR:  { name: "GreenGlow",  img: "beads/GreenGlowRound.png", width: .80 },
 UVOR:  { name: "Orange UV Reactive",  img: "beads/UVOrangeRound.png", width: .80 },
 SILR:  { name: "Silver",  img: "beads/SilverRound.png", width: .80 },
@@ -269,6 +270,11 @@ YLWR:  { name: "Yellow",  img: "beads/YellowRound.png", width: .80 }
       });
       countEl.textContent = beads.length + " / " + MAX_BEADS + " beads";
 
+      document.querySelectorAll("#palette .item").forEach(item => {
+  const limit = BEAD_TYPES[item.dataset.id].max;
+  const used = beads.filter(b => b === item.dataset.id).length;
+  item.classList.toggle("maxed", !!limit && used >= limit);
+});
       
       const inches = beads.reduce((sum, id) => {
             return sum + (BEAD_TYPES[id].width ?? BEAD_WIDTH_IN);
@@ -282,8 +288,13 @@ YLWR:  { name: "Yellow",  img: "beads/YellowRound.png", width: .80 }
 
     function addBead(id, position = beads.length) {
       if (beads.length >= MAX_BEADS) {
-        countEl.textContent = "That's the max of " + MAX_BEADS + " beads.";
+        countEl.textContent = "That's the maximum of number of beads. 14/14";
         return;
+      }
+      const limit = BEAD_TYPES[id].max;
+      if (limit && beads.filter(b => b === id).length >= limit) {
+            countEl.textContent = BEAD_TYPES[id].name.replace(/_/g, " ") + " is limited to " + limit + " per bracelet.";
+            return;
       }
       beads.splice(position, 0, id);
       render();
@@ -344,7 +355,14 @@ YLWR:  { name: "Yellow",  img: "beads/YellowRound.png", width: .80 }
     document.getElementById("load").onclick = () => {
       const text = document.getElementById("loadInput").value.trim().toUpperCase();
       const ids = text.split("-").filter(id => BEAD_TYPES[id]);
-      beads = ids.slice(0, MAX_BEADS);
+      const loaded = [];
+        for (const id of ids) {
+        if (loaded.length >= MAX_BEADS) break;
+        const limit = BEAD_TYPES[id].max;
+        if (limit && loaded.filter(b => b === id).length >= limit) continue;
+        loaded.push(id);
+    }
+        beads = loaded;
       render();
     };
 
@@ -358,22 +376,67 @@ YLWR:  { name: "Yellow",  img: "beads/YellowRound.png", width: .80 }
 
  <article class="card">
   <header class="card-header">
-                <h2>Update V1.1a</h2> 
-  <h2><time datetime="2026-12-21T14:30">Dec 21, 2026, 2:30 PM EST</time></h2>
+                <h2>Update V1.2</h2> 
+  <h2><time datetime="2026-12-21T14:30">Dec 26, 2026, 2:00 AM EST</time></h2>
 
 </header>
 
-   <p> I will be posting information about updates, changes, new beads, and so on down this way. Soon to be organized. </p>
+   <p> 👉 Added four new beads: Pride Flag, Non-Binary Flag, NFC Tag Block & Light Blue. </p>
+   <p> <img src="beads/FlagPride.png" style="width:64px;height:auto;"></img>
+   <img src="beads/FlagNB.png" style="width:64px;height:auto;"></img>
+    <img src="beads/BlockNFC.png" style="width:64px;height:auto;"></img>
+   <img src="beads/LTBlueRound.png" style="width:64px;height:auto;"></img>
+  </p>
+  <p> 👉 Set limit to (1) for NFC Tag Blocks & adjusted pickle color to reflect filament color more accurately </p>
+   <p> 👉 Planned beads for addition:<br>
+   Maw/Toothy/Fangs<br>
+    Bat<br>
+    Shark Tail<br>
+    Sprout<br>
+    Sunflower<br>
+    Moon<br>
+    Sun<br>
+    SeaShell<br>
+    Pill-Lookalikes (maybe)<br>
+    Weed Leaf<br>
+    Banana<br>
+    Zebra Cake <br>
+    More Identity Flags<br>
+    Dog Bones<br>
+    Bonefish<br>
+    Vape <br>
+    Cigarette <br>
+    Coffin <br>
+    Cheese Wedge<br>
+    Lightning<br>
+    Traffic Cone<br>
+    Balloon Dog<br>
+    PLUR<br>
+    Fuck Ice Bead<br>
+    White Monster Can<br>
+    Solo Cup<br>
+    Cherries<br>
+    Smiley<br>
+    Star <br>
+    Kitty Ears<br>
+    Puppy Ears<br>
+    Caffeine Molecule<br>
+    LSD Molecule<br>
+    Pentagram<br>
+    Upside Down Cross<br>
+   </p>
+
+   <p>👉 Unfortunately, with my current 3D printer setup, the pride flags take awhile and are tricky to do. Although I'm working on optimizing my workflow and processes so I can produce awesome bracelets for you all!! - Dex </p>
   </article>
 
 
   <article class="card">
   <header class="card-header"> 
                 <h2>Update V1</h2> 
-  <h2><time datetime="2026-12-21T14:30">Dec 15, 2026, 8:20 AM EST</time></h2>
+  <h2><time datetime="2026-12-21T14:30">Dec 21, 2026, 8:20 AM EST</time></h2>
 </header>
 
-   <p> Earlier updated notes. </p>
+   <p> Launched Kandi.Keenyeen.co, a fursuit kandi building website that visualizes exactly what you'll receive when ordering! This includes length of bracelet, size of beads (calculated per IRL sizes) and more! </p>
   </article>
 
 
