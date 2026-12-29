@@ -11,7 +11,7 @@
 <style>
   :root {
     --bg: #284132;
-    --panel: #4b5f50;
+    --panel: #ffffff17;
     --text: #151515;
     --muted: #151515;
     --cord: #060606;
@@ -41,14 +41,48 @@
     color: var(--muted); align-self: center;
   }
   .cell {
-    padding: 0 5px; min-height: var(--bead);
-    display: grid; place-items: center; cursor: grab;
-    background: linear-gradient(transparent calc(50% - var(--bead) * .1), var(--cord) calc(50% - var(--bead) * .1), var(--cord) calc(50% + var(--bead) * .1), transparent calc(50% + var(--bead) * .1));
-  }
+  --gap: 4px;
+  --in: 8px;
+  --pl: var(--gap);
+  --pr: var(--gap);
+  position: relative;
+  padding: 0 var(--pr) 0 var(--pl);
+  min-height: var(--bead);
+  display: grid; place-items: center; cursor: grab;
+}
+.cell::before, .cell::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - var(--bead) * .1);
+  height: calc(var(--bead) * .2);
+  background:
+    repeating-linear-gradient(30deg,  rgba(255,255,255,.09) 0 1.5px, transparent 1.5px 4px),
+    repeating-linear-gradient(-30deg, rgba(255,255,255,.07) 0 1.5px, transparent 1.5px 4px),
+    var(--cord);
+}
+.cell::before { left: 0;  width: calc(var(--pl) + var(--in, 0px)); }
+.cell::after  { right: 0; width: calc(var(--pr) + var(--in, 0px)); }
+.cell .bead { position: relative; z-index: 1; }
+.cell:first-child { --pl: 32px; }
+.cell:last-child  { --pr: 32px; }
+}
+.cell::before, .cell::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - var(--bead) * .1);
+  height: calc(var(--bead) * .2);
+  width: var(--gap);
+  background:
+    repeating-linear-gradient(60deg,  rgba(255,255,255,.22) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-60deg, rgba(255,255,255,.14) 0 2px, transparent 2px 5px),
+    var(--cord);
+}
+.cell::before { left: 0; }
+.cell::after  { right: 0; }
   .bead {
   height: calc(var(--bead) * var(--h, 1));
   display: flex;
-  filter: drop-shadow(0 3px 3px rgba(0,0,0,.35));
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,.15));
 }
 
   #palette { display: flex; flex-wrap: wrap; gap: 35px; justify-content: center; }
@@ -201,15 +235,18 @@ W:  { name: "Block_W",  img: "beads/BlockW.png" },
 X:  { name: "Block_X",  img: "beads/BlockX.png" },
 Y:  { name: "Block_Y",  img: "beads/BlockY.png" },
 Z:  { name: "Block_Z",  img: "beads/BlockZ.png" },
-NFC:  { name: "NFC Block",  img: "beads/NFCBlock.png", max: 1 },
-NFCBBL:  { name: "NFC Bubble",  img: "beads/NFCBubble.png", width: 1.25, height: 1.1, max: 1 },
+NFCBBL:  { name: "NFC Bubble",  img: "beads/NFCBubble.png", width: 1.25, height: 1.1, max: 1,  cordIn: 22 },
 FGTRS:  { name: "Flag Trans",  img: "beads/FlagTrans.png", width: 1.2, height: 1.6 },
 FGNB:  { name: "Flag Non-Binary",  img: "beads/FlagNB.png", width: 1.2, height: 1.6 },
 FGPRD:  { name: "Flag Pride",  img: "beads/FlagPride.png", width: 1.2, height: 1.6 },
-PCKL:  { name: "Pickle",  img: "beads/PickleBead.png", width: 1.35 },
-PAWWB:  { name: "Paw White/Blue",  img: "beads/PawWhiteBlue.png" },
-PAWWP:  { name: "Paw White/Pink",  img: "beads/PawWhitePink.png" },
-PAWBP:  { name: "Paw Black/Pink",  img: "beads/PawBlackPink.png" },
+PCKL:  { name: "Pickle",  img: "beads/PickleBead.png", width: 1.35, cordIn: 12 },
+COFN:  { name: "Coffin",  img: "beads/Coffin.png", width: 1, height: 1.25, cordIn: 12 },
+FKICE:  { name: "F*CK ICE",  img: "beads/FCKICE.png", width: 1.2, height: 1.3, cordIn: 12 },
+RBD:  { name: "Red Balloon Dog",  img: "beads/BalloonDog.png", width: 1.5, height: 1.5, cordIn: 24 },
+RBD:  { name: "Red Balloon Dog",  img: "beads/BalloonDog.png", width: 1.5, height: 1.5, cordIn: 24 },
+PAWWB:  { name: "Paw White/Blue",  img: "beads/PawWhiteBlue.png", width: 1.15, height: 1.15, cordIn: 12 },
+PAWWP:  { name: "Paw White/Pink",  img: "beads/PawWhitePink.png", width: 1.15, height: 1.15, cordIn: 12 },
+PAWBP:  { name: "Paw Black/Pink",  img: "beads/PawBlackPink.png", width: 1.15, height: 1.15, cordIn: 12 },
 PAWLBP:  { name: "Paw LT Blue/Pink",  img: "beads/PawLightBluePink.png" },
 PGR:  { name: "PinkGlitter",  img: "beads/PinkGlitterRound.png", width: .80 },
 BGR:  { name: "BlackGlitter",  img: "beads/BlackGlitterRound.png", width: .80 },
@@ -263,6 +300,7 @@ PNKR:  { name: "Pink",  img: "beads/PinkRound.png", width: .80 }
       beads.forEach((id, index) => {
         const cell = document.createElement("div");
         cell.className = "cell";
+        if (BEAD_TYPES[id].cordIn) cell.style.setProperty("--in", BEAD_TYPES[id].cordIn + "px");
         cell.appendChild(makeBead(id));
 
         cell.addEventListener("click", () => {
@@ -376,6 +414,25 @@ PNKR:  { name: "Pink",  img: "beads/PinkRound.png", width: .80 }
   <p class="count"> Questions, or love the work? Follow me on socials! </p>
   <a href="https://www.instagram.com/KeenYeenCo/"> <img src="beads/instagram.png" alt="Instagram" class="ig" style="width:48px;height:48px;"> </a>
 
+  <article class="card">
+  <header class="card-header">
+                <h2>Update V1.4</h2> 
+  <h2>Dec 28, 2026, 9:07 PM EST</h2>
+
+</header>
+
+   <p> 👉 Added Coffin, Balloon Dog, F*CK ICE, and adjusted sizes for Paw beads to reflect their sizes correctly. </p>
+   <p> 👉 Adjusted texture of the cord in the preview to reflect an actual braided cord. </p>
+   <p> 
+   <img src="beads/Coffin.png" style="width:auto;height:64px;"> </img>
+   <img src="beads/BalloonDog.png" style="width:64px;height:auto;"> </img>
+   <img src="beads/FCKICE.png" style="width:64px;height:auto;"> </img>
+  </p>
+  <p> 👉 Ordered NFC Tags for beads, expected ship date is early Jan 2027. </p>
+
+   <p>👉 Preparing more options for beads, and to launch the website in the next few days! - Dex </p>
+  </article>
+
 
   <article class="card">
   <header class="card-header">
@@ -384,7 +441,7 @@ PNKR:  { name: "Pink",  img: "beads/PinkRound.png", width: .80 }
 
 </header>
 
-   <p> 👉 Added additional NFC bead. The NFC Bubble bead. </p>
+   <p> 👉 Added NFC bead. The NFC Bubble bead. </p>
    <p> 
    <img src="beads/NFCBubble.png" style="width:64px;height:auto;"> </img>
   </p>
@@ -400,11 +457,10 @@ PNKR:  { name: "Pink",  img: "beads/PinkRound.png", width: .80 }
 
 </header>
 
-   <p> 👉 Added four new beads: Pride Flag, Non-Binary Flag, NFC Tag Block & Light Blue. </p>
+   <p> 👉 Added threre new beads: Pride Flag, Non-Binary Flag & Light Blue. </p>
    <p> 
    <img src="beads/FlagPride.png" style="width:64px;height:auto;"> </img>
    <img src="beads/FlagNB.png" style="width:64px;height:auto;"> </img>
-   <img src="beads/NFCBlock.png" style="width:64px;height:auto;"> </img>
    <img src="beads/LTBlueRound.png" style="width:64px;height:auto;"> </img>
   </p>
   <p> 👉 Set limit to (1) for NFC Tag Blocks & adjusted pickle color to reflect filament color more accurately </p>
