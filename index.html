@@ -170,7 +170,7 @@
 <body>
   <img src="beads/KYCLOGO.png" alt="Keen Yeen Co. Fursuit Kandi Builder" style="max-width: 180px; height: auto; display: block;"></img>
 
-  <h1 class="count"> This website functions best on desktop, but works on mobile!</h1>
+  <h1 class="count"> Step 1: Customize your bracelet!</h1>
  
 
   <section class="preview">
@@ -191,7 +191,8 @@
   </section>
 
   <section>
-    <center><H1>Your bracelet code (Use this for the Etsy order!)</h1></center>
+    <center><H1>Step 2: Get your bracelet code!</h1></center>
+    <center><H2>Your bracelet code (Use this for the <a href="https://www.etsy.com/shop/KeenYeenCo/" target="_blank" style="color: #151515">Etsy order!</a>)</h2></center>
     <h1 id="code"></h1>
     <div class="row" style="margin-top:10px">
       <button id="copy">Copy code</button>
@@ -199,9 +200,9 @@
   </section>
 
   <section>
-    <p>Have a code? Paste it to see the bracelet.</p>
+    <p>Have a code? Paste it to preview the bracelet.</p>
     <div class="full" style="margin-top:8px">
-      <input id="loadInput" placeholder="R-G-B-E-T-C">
+      <input id="loadInput" placeholder="Paste your code here!">
       <button class="quiet" id="load">Load</button>
     </div>
   </section>
@@ -239,11 +240,13 @@ NFCBBL:  { name: "NFC Bubble",  img: "beads/NFCBubble.png", width: 1.25, height:
 FGTRS:  { name: "Flag Trans",  img: "beads/FlagTrans.png", width: 1.2, height: 1.6 },
 FGNB:  { name: "Flag Non-Binary",  img: "beads/FlagNB.png", width: 1.2, height: 1.6 },
 FGPRD:  { name: "Flag Pride",  img: "beads/FlagPride.png", width: 1.2, height: 1.6 },
-PCKL:  { name: "Pickle",  img: "beads/PickleBead.png", width: 1.35, cordIn: 12 },
+PCKL:  { name: "Pickle",  img: "beads/PickleBead.png", width: 1.35, },
 COFN:  { name: "Coffin",  img: "beads/Coffin.png", width: 1, height: 1.25, cordIn: 12 },
 FKICE:  { name: "F*CK ICE",  img: "beads/FCKICE.png", width: 1.2, height: 1.3, cordIn: 12 },
+HEART:  { name: "Heart",  img: "beads/Heart.png", width: 1.2, height: 1.3, cordIn: 12 },
 RBD:  { name: "Red Balloon Dog",  img: "beads/BalloonDog.png", width: 1.5, height: 1.5, cordIn: 24 },
-RBD:  { name: "Red Balloon Dog",  img: "beads/BalloonDog.png", width: 1.5, height: 1.5, cordIn: 24 },
+GRBD:  { name: "Green Balloon Dog",  img: "beads/GreenBalloonDog.png", width: 1.5, height: 1.5, cordIn: 24 },
+BLBD:  { name: "Blue Balloon Dog",  img: "beads/LTBlueBalloonDog.png", width: 1.5, height: 1.5, cordIn: 24 },
 PAWWB:  { name: "Paw White/Blue",  img: "beads/PawWhiteBlue.png", width: 1.15, height: 1.15, cordIn: 12 },
 PAWWP:  { name: "Paw White/Pink",  img: "beads/PawWhitePink.png", width: 1.15, height: 1.15, cordIn: 12 },
 PAWBP:  { name: "Paw Black/Pink",  img: "beads/PawBlackPink.png", width: 1.15, height: 1.15, cordIn: 12 },
@@ -323,7 +326,7 @@ PNKR:  { name: "Pink",  img: "beads/PinkRound.png", width: .80 }
       const cm = inches * 2.54;
       lengthEl.textContent = `Approximate length: ${inches.toFixed(2).replace(/\.?0+$/, "")}" (${cm.toFixed(1)} cm)`;
 
-      codeEl.textContent = beads.length ? beads.join("-") : "(empty)";
+      codeEl.textContent = beads.length ? beads.join("-") : " ";
     }
 
 
@@ -412,20 +415,23 @@ PNKR:  { name: "Pink",  img: "beads/PinkRound.png", width: .80 }
 
   <section class="count">
   <p class="count"> Questions, or love the work? Follow me on socials! </p>
-  <a href="https://www.instagram.com/KeenYeenCo/"> <img src="beads/instagram.png" alt="Instagram" class="ig" style="width:48px;height:48px;"> </a>
+  <a href="https://www.instagram.com/KeenYeenCo/" target="_blank"> <img src="beads/instagram.png" alt="Instagram" class="ig" style="width:48px;height:48px;"> </a>
 
   <article class="card">
   <header class="card-header">
                 <h2>Update V1.4</h2> 
-  <h2>Dec 28, 2026, 9:07 PM EST</h2>
+  <h2>Dec 28, 2026, 9:55 PM EST</h2>
 
 </header>
 
-   <p> 👉 Added Coffin, Balloon Dog, F*CK ICE, and adjusted sizes for Paw beads to reflect their sizes correctly. </p>
+   <p> 👉 Added Coffin, Balloon Dog (3 colors), F*CK ICE, Heart, and adjusted sizes for Paw beads to reflect their sizes correctly. </p>
    <p> 👉 Adjusted texture of the cord in the preview to reflect an actual braided cord. </p>
    <p> 
    <img src="beads/Coffin.png" style="width:auto;height:64px;"> </img>
    <img src="beads/BalloonDog.png" style="width:64px;height:auto;"> </img>
+   <img src="beads/GreenBalloonDog.png" style="width:64px;height:auto;"> </img>
+   <img src="beads/LTBlueBalloonDog.png" style="width:64px;height:auto;"> </img>
+   <img src="beads/Heart.png" style="width:64px;height:auto;"> </img>
    <img src="beads/FCKICE.png" style="width:64px;height:auto;"> </img>
   </p>
   <p> 👉 Ordered NFC Tags for beads, expected ship date is early Jan 2027. </p>
